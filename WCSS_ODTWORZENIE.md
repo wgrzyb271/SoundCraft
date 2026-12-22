@@ -1,8 +1,8 @@
 # SoundCraft na WCSS — odtworzenie środowiska
 
-Poniższe komendy są przygotowane dla konta `wojgrz4918`. Wszystko na WCSS
-pozostaje w `/home/wojgrz4918`; środowiska i cache są w
-`/home/wojgrz4918/tmp`.
+Poniższe komendy są przygotowane dla konta `WCSS_USER`. Wszystko na WCSS
+pozostaje w `/home/WCSS_USER`; środowiska i cache są w
+`/home/WCSS_USER/tmp`.
 
 ## Podział systemu
 
@@ -17,11 +17,11 @@ Worker obserwuje katalog requestów i wysyła inferencję do Slurma.
 Wszystkie pliki są przechowywane w katalogu domowym użytkownika:
 
 ```text
-/home/wojgrz4918/SoundCraft
-/home/wojgrz4918/backend_files
-/home/wojgrz4918/tmp/venvs
-/home/wojgrz4918/tmp/cache
-/home/wojgrz4918/tmp/logs
+/home/WCSS_USER/SoundCraft
+/home/WCSS_USER/backend_files
+/home/WCSS_USER/tmp/venvs
+/home/WCSS_USER/tmp/cache
+/home/WCSS_USER/tmp/logs
 ```
 
 Skrypt odmawia pracy, jeżeli `TMPDIR` wskazuje poza katalog domowy.
@@ -31,7 +31,7 @@ Skrypt odmawia pracy, jeżeli `TMPDIR` wskazuje poza katalog domowy.
 Domyślny, działający wariant bez SAM Audio:
 
 ```bash
-cd /home/wojgrz4918/SoundCraft
+cd /home/WCSS_USER/SoundCraft
 chmod 700 scripts/setup_wcss.sh
 ./scripts/setup_wcss.sh --without-sam
 ```
@@ -45,9 +45,9 @@ Skrypt tworzy lub aktualizuje środowiska:
 Nie pobiera checkpointu BS-RoFormer. Oczekuje istniejących plików:
 
 ```text
-/home/wojgrz4918/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml
-/home/wojgrz4918/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt
-/home/wojgrz4918/bs_roformer/Music-Source-Separation-Training
+/home/WCSS_USER/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml
+/home/WCSS_USER/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt
+/home/WCSS_USER/bs_roformer/Music-Source-Separation-Training
 ```
 
 Opcjonalny wariant instalujący również SAM Audio:
@@ -68,29 +68,29 @@ Plik `llm_agent/config.local.yaml` nie jest wersjonowany. Powinien wskazywać:
 ```yaml
 paths:
   models_yaml: models.yaml
-  user_root: /home/wojgrz4918/tmp/soundcraft/users
-  request_root: /home/wojgrz4918/backend_files
+  user_root: /home/WCSS_USER/tmp/soundcraft/users
+  request_root: /home/WCSS_USER/backend_files
 
 wcss:
-  slurm_account: hpc-danbor2008-1756464546
-  slurm_qos: hpc-danbor2008-1756464546
+  slurm_account: WCSS_ACCOUNT
+  slurm_qos: WCSS_ACCOUNT
   slurm_partition: lem-gpu-short
   python_module: ""
 
 agents:
   bs_roformer:
-    root: /home/wojgrz4918/SoundCraft/agent_bs_roformer
-    python: /home/wojgrz4918/tmp/venvs/bs-roformer/bin/python
-    config: /home/wojgrz4918/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml
-    checkpoint: /home/wojgrz4918/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt
-    model_repo: /home/wojgrz4918/bs_roformer/Music-Source-Separation-Training
+    root: /home/WCSS_USER/SoundCraft/agent_bs_roformer
+    python: /home/WCSS_USER/tmp/venvs/bs-roformer/bin/python
+    config: /home/WCSS_USER/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml
+    checkpoint: /home/WCSS_USER/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt
+    model_repo: /home/WCSS_USER/bs_roformer/Music-Source-Separation-Training
   demucs:
-    python: /home/wojgrz4918/tmp/venvs/demucs/bin/python
-    script: /home/wojgrz4918/SoundCraft/demucs/agent.py
-    orchestrator_root: /home/wojgrz4918/SoundCraft/llm_agent
+    python: /home/WCSS_USER/tmp/venvs/demucs/bin/python
+    script: /home/WCSS_USER/SoundCraft/demucs/agent.py
+    orchestrator_root: /home/WCSS_USER/SoundCraft/llm_agent
   sam_audio:
-    python: /home/wojgrz4918/tmp/venvs/sam-audio/bin/python
-    root: /home/wojgrz4918/SoundCraft/agent_sam_audio
+    python: /home/WCSS_USER/tmp/venvs/sam-audio/bin/python
+    root: /home/WCSS_USER/SoundCraft/agent_sam_audio
     model: facebook/sam-audio-base
 ```
 
@@ -98,7 +98,7 @@ Jeżeli SAM jest aktywny, sekcja `env` musi zawierać:
 
 ```yaml
 env:
-  LD_LIBRARY_PATH: /home/wojgrz4918/tmp/ffmpeg-env/lib
+  LD_LIBRARY_PATH: /home/WCSS_USER/tmp/ffmpeg-env/lib
 ```
 
 Tokeny DeepSeek i Hugging Face wpisuje się wyłącznie do prywatnego YAML.
@@ -116,7 +116,7 @@ Slurma. Job ma limit `2-23:00:00`, zgodny z limitem trzech dni partycji
 `lem-cpu-short`:
 
 ```bash
-cd /home/wojgrz4918/SoundCraft
+cd /home/WCSS_USER/SoundCraft
 chmod 700 scripts/submit_wcss_worker.sh scripts/wcss_worker.sbatch
 ./scripts/submit_wcss_worker.sh
 ```
@@ -133,12 +133,12 @@ Status i logi:
 
 ```bash
 squeue -j JOB_ID
-cat /home/wojgrz4918/tmp/logs/soundcraft-worker-JOB_ID.out
-cat /home/wojgrz4918/tmp/logs/soundcraft-worker-JOB_ID.err
+cat /home/WCSS_USER/tmp/logs/soundcraft-worker-JOB_ID.out
+cat /home/WCSS_USER/tmp/logs/soundcraft-worker-JOB_ID.err
 ```
 
 Worker korzysta z pełnej ścieżki
-`/home/wojgrz4918/tmp/venvs/orchestrator/bin/python` i wcześniej ładuje moduł
+`/home/WCSS_USER/tmp/venvs/orchestrator/bin/python` i wcześniej ładuje moduł
 `Python/3.11.5-GCCcore-13.2.0`. Nie wymaga `source .../activate`. Brak tekstu w
 logu przy pustej kolejce jest prawidłowy.
 
@@ -155,11 +155,11 @@ ale sekcja używana przez backend musi wyglądać tak:
 
 ```yaml
 backend:
-  rsync_host: wojgrz4918@ui.wcss.pl
-  rsync_remote_path: /home/wojgrz4918/backend_files
+  rsync_host: WCSS_USER@ui.wcss.pl
+  rsync_remote_path: /home/WCSS_USER/backend_files
   sftp_host: ui.wcss.pl
-  sftp_username: wojgrz4918
-  sftp_remote_path: /home/wojgrz4918/backend_files
+  sftp_username: WCSS_USER
+  sftp_remote_path: /home/WCSS_USER/backend_files
   sftp_private_key: /Users/glitch/.ssh/id_ed25519
   sftp_port: 22
   processing_ttl: 5400
@@ -218,8 +218,8 @@ zatrzymaj tunel przez `Ctrl+C`.
 Najpierw sprawdź z laptopa połączenie i dostęp do katalogu:
 
 ```bash
-ssh -i /Users/glitch/.ssh/id_ed25519 wojgrz4918@ui.wcss.pl \
-  'test -d /home/wojgrz4918/backend_files && echo WCSS_CONNECTION_OK'
+ssh -i /Users/glitch/.ssh/id_ed25519 WCSS_USER@ui.wcss.pl \
+  'test -d /home/WCSS_USER/backend_files && echo WCSS_CONNECTION_OK'
 ```
 
 Na laptopie uruchom frontend i backend bez flagi `--demo`:

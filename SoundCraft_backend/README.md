@@ -56,7 +56,7 @@ kolejną operację, prześlij audio ponownie i użyj nowego `request_id`.
 Katalog bazowy:
 
 ```text
-/home/wojgrz4918/backend_files
+/home/WCSS_USER/backend_files
 ```
 
 Struktura:
@@ -374,8 +374,8 @@ Konfiguracja znajduje się w `.env` / `.config`:
 
 ```env
 SFTP_HOST=ui.wcss.pl
-SFTP_USERNAME=wojgrz4918
-SFTP_REMOTE_PATH=/home/wojgrz4918/backend_files
+SFTP_USERNAME=WCSS_USER
+SFTP_REMOTE_PATH=/home/WCSS_USER/backend_files
 SFTP_PRIVATE_KEY=C:/Users/emili/.ssh/id_ed25519
 SFTP_PORT=22
 ```

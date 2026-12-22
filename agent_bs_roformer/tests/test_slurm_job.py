@@ -5,11 +5,11 @@ from agent.main import build_agent
 from orchestrator.contracts import AgentTask
 
 
-CONFIG_PATH = Path("/home/wojgrz4918/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml")
-CHECKPOINT_PATH = Path("/home/wojgrz4918/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt")
-REPO_PATH = Path("/home/wojgrz4918/bs_roformer/Music-Source-Separation-Training")
-USER_DIR = Path("/home/wojgrz4918/backend_files/2f1c9f47-fba1-4ad7-a314-10a3751aed8f")
-OUTPUT_ROOT = Path("/home/wojgrz4918/agent_bs_roformer/agent_output")
+CONFIG_PATH = Path("/home/WCSS_USER/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml")
+CHECKPOINT_PATH = Path("/home/WCSS_USER/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt")
+REPO_PATH = Path("/home/WCSS_USER/bs_roformer/Music-Source-Separation-Training")
+USER_DIR = Path("/home/WCSS_USER/backend_files/2f1c9f47-fba1-4ad7-a314-10a3751aed8f")
+OUTPUT_ROOT = Path("/home/WCSS_USER/agent_bs_roformer/agent_output")
 async def main():
     agent = build_agent(
         config_path=CONFIG_PATH,

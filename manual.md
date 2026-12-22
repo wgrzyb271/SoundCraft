@@ -23,18 +23,18 @@ SAM Audio nie jest wymagany dla klasycznych stemów. Prompt testowy
 ## Stałe ścieżki i parametry
 
 ```text
-Użytkownik WCSS:  wojgrz4918
-Repozytorium WCSS: /home/wojgrz4918/SoundCraft
-Katalog roboczy:   /home/wojgrz4918/tmp
-Katalog requestów: /home/wojgrz4918/backend_files
+Użytkownik WCSS:  WCSS_USER
+Repozytorium WCSS: /home/WCSS_USER/SoundCraft
+Katalog roboczy:   /home/WCSS_USER/tmp
+Katalog requestów: /home/WCSS_USER/backend_files
 Repo na laptopie:  /Users/glitch/Desktop/SoundCraft
 Worker CPU:         lem-cpu-short
 Modele GPU:         lem-gpu-short
-Konto/QOS:          hpc-danbor2008-1756464546
+Konto/QOS:          WCSS_ACCOUNT
 ```
 
 Wszystkie pliki, środowiska, cache i logi po stronie WCSS muszą znajdować się
-w `/home/wojgrz4918`.
+w `/home/WCSS_USER`.
 
 ## Po co jest Cloudflare Tunnel?
 
@@ -102,11 +102,11 @@ data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
 data = data or {}
 
 data["backend"] = {
-    "rsync_host": "wojgrz4918@ui.wcss.pl",
-    "rsync_remote_path": "/home/wojgrz4918/backend_files",
+    "rsync_host": "WCSS_USER@ui.wcss.pl",
+    "rsync_remote_path": "/home/WCSS_USER/backend_files",
     "sftp_host": "ui.wcss.pl",
-    "sftp_username": "wojgrz4918",
-    "sftp_remote_path": "/home/wojgrz4918/backend_files",
+    "sftp_username": "WCSS_USER",
+    "sftp_remote_path": "/home/WCSS_USER/backend_files",
     "sftp_private_key": "/Users/glitch/.ssh/id_ed25519",
     "sftp_port": 22,
     "processing_ttl": 5400,
@@ -135,7 +135,7 @@ Git na węźle logowania może przekraczać limit wątków. Używaj trybu
 jednowątkowego:
 
 ```bash
-cd /home/wojgrz4918/SoundCraft
+cd /home/WCSS_USER/SoundCraft
 
 git config --local pack.threads 1
 git config --local index.threads 1
@@ -159,7 +159,7 @@ W heredocu wpisz własny token DeepSeek i ten sam token callbacku, który jest
 ustawiony na laptopie. URL Cloudflare można później zmieniać helperem.
 
 ```bash
-cat > /home/wojgrz4918/SoundCraft/llm_agent/config.local.yaml <<'YAML'
+cat > /home/WCSS_USER/SoundCraft/llm_agent/config.local.yaml <<'YAML'
 debug: false
 
 api_keys:
@@ -182,9 +182,9 @@ orchestrator:
   count_unsupported_task: true
 
 paths:
-  models_yaml: /home/wojgrz4918/SoundCraft/llm_agent/models.yaml
-  user_root: /home/wojgrz4918/backend_files
-  request_root: /home/wojgrz4918/backend_files
+  models_yaml: /home/WCSS_USER/SoundCraft/llm_agent/models.yaml
+  user_root: /home/WCSS_USER/backend_files
+  request_root: /home/WCSS_USER/backend_files
 
 callback:
   url: "https://TYMCZASOWY-ADRES.trycloudflare.com/internal/ml/completed"
@@ -195,27 +195,27 @@ callback:
   retry_base_s: 2
 
 wcss:
-  slurm_account: hpc-danbor2008-1756464546
-  slurm_qos: hpc-danbor2008-1756464546
+  slurm_account: WCSS_ACCOUNT
+  slurm_qos: WCSS_ACCOUNT
   slurm_partition: lem-gpu-short
   python_module: ""
 
 agents:
   bs_roformer:
-    root: /home/wojgrz4918/SoundCraft/agent_bs_roformer
-    python: /home/wojgrz4918/tmp/venvs/bs-roformer/bin/python
-    config: /home/wojgrz4918/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml
-    checkpoint: /home/wojgrz4918/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt
-    model_repo: /home/wojgrz4918/bs_roformer/Music-Source-Separation-Training
+    root: /home/WCSS_USER/SoundCraft/agent_bs_roformer
+    python: /home/WCSS_USER/tmp/venvs/bs-roformer/bin/python
+    config: /home/WCSS_USER/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml
+    checkpoint: /home/WCSS_USER/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt
+    model_repo: /home/WCSS_USER/bs_roformer/Music-Source-Separation-Training
 
   demucs:
-    python: /home/wojgrz4918/tmp/venvs/demucs/bin/python
-    script: /home/wojgrz4918/SoundCraft/demucs/agent.py
-    orchestrator_root: /home/wojgrz4918/SoundCraft/llm_agent
+    python: /home/WCSS_USER/tmp/venvs/demucs/bin/python
+    script: /home/WCSS_USER/SoundCraft/demucs/agent.py
+    orchestrator_root: /home/WCSS_USER/SoundCraft/llm_agent
 
   sam_audio:
-    python: /home/wojgrz4918/tmp/venvs/sam-audio/bin/python
-    root: /home/wojgrz4918/SoundCraft/agent_sam_audio
+    python: /home/WCSS_USER/tmp/venvs/sam-audio/bin/python
+    root: /home/WCSS_USER/SoundCraft/agent_sam_audio
     model: facebook/sam-audio-base
 
 mcp:
@@ -224,7 +224,7 @@ mcp:
   env: {}
 YAML
 
-chmod 600 /home/wojgrz4918/SoundCraft/llm_agent/config.local.yaml
+chmod 600 /home/WCSS_USER/SoundCraft/llm_agent/config.local.yaml
 ```
 
 Obecność sekcji `sam_audio` nie uruchamia SAM dla promptu `wyciągnij wokal`.
@@ -236,50 +236,50 @@ instalację jako job Slurma. Jawnie ustaw `TMPDIR` w katalogu domowym, ponieważ
 Slurm domyślnie ustawia go na `/mnt/lscratch`.
 
 ```bash
-mkdir -p /home/wojgrz4918/tmp/logs
+mkdir -p /home/WCSS_USER/tmp/logs
 
-cat > /home/wojgrz4918/tmp/soundcraft-setup.sbatch <<'EOF'
+cat > /home/WCSS_USER/tmp/soundcraft-setup.sbatch <<'EOF'
 #!/bin/bash -l
 #SBATCH --job-name=soundcraft-setup
-#SBATCH --account=hpc-danbor2008-1756464546
-#SBATCH --qos=hpc-danbor2008-1756464546
+#SBATCH --account=WCSS_ACCOUNT
+#SBATCH --qos=WCSS_ACCOUNT
 #SBATCH --partition=lem-cpu-short
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=8G
 #SBATCH --time=02:00:00
-#SBATCH --output=/home/wojgrz4918/tmp/logs/soundcraft-setup-%j.out
-#SBATCH --error=/home/wojgrz4918/tmp/logs/soundcraft-setup-%j.err
+#SBATCH --output=/home/WCSS_USER/tmp/logs/soundcraft-setup-%j.out
+#SBATCH --error=/home/WCSS_USER/tmp/logs/soundcraft-setup-%j.err
 
 source /etc/profile
 set -eo pipefail
 
-export TMPDIR=/home/wojgrz4918/tmp
-export PIP_CACHE_DIR=/home/wojgrz4918/tmp/cache/pip
-export XDG_CACHE_HOME=/home/wojgrz4918/tmp/cache/xdg
-export TORCH_HOME=/home/wojgrz4918/tmp/cache/torch
-export HF_HOME=/home/wojgrz4918/tmp/cache/huggingface
+export TMPDIR=/home/WCSS_USER/tmp
+export PIP_CACHE_DIR=/home/WCSS_USER/tmp/cache/pip
+export XDG_CACHE_HOME=/home/WCSS_USER/tmp/cache/xdg
+export TORCH_HOME=/home/WCSS_USER/tmp/cache/torch
+export HF_HOME=/home/WCSS_USER/tmp/cache/huggingface
 
 mkdir -p \
-  /home/wojgrz4918/tmp/logs \
-  /home/wojgrz4918/tmp/cache/pip \
-  /home/wojgrz4918/tmp/cache/xdg \
-  /home/wojgrz4918/tmp/cache/torch \
-  /home/wojgrz4918/tmp/cache/huggingface
+  /home/WCSS_USER/tmp/logs \
+  /home/WCSS_USER/tmp/cache/pip \
+  /home/WCSS_USER/tmp/cache/xdg \
+  /home/WCSS_USER/tmp/cache/torch \
+  /home/WCSS_USER/tmp/cache/huggingface
 
-cd /home/wojgrz4918/SoundCraft
+cd /home/WCSS_USER/SoundCraft
 source ./scripts/setup_wcss.sh --without-sam
 EOF
 
-chmod 700 /home/wojgrz4918/tmp/soundcraft-setup.sbatch
-bash -n /home/wojgrz4918/tmp/soundcraft-setup.sbatch
+chmod 700 /home/WCSS_USER/tmp/soundcraft-setup.sbatch
+bash -n /home/WCSS_USER/tmp/soundcraft-setup.sbatch
 ```
 
 Wyślij instalację:
 
 ```bash
-SETUP_JOB=$(sbatch --parsable /home/wojgrz4918/tmp/soundcraft-setup.sbatch)
+SETUP_JOB=$(sbatch --parsable /home/WCSS_USER/tmp/soundcraft-setup.sbatch)
 echo "Setup Job ID: $SETUP_JOB"
 ```
 
@@ -289,8 +289,8 @@ Po zakończeniu:
 sacct -j "$SETUP_JOB" \
   --format=JobID,JobName,State,ExitCode,Elapsed,MaxRSS
 
-tail -n 50 "/home/wojgrz4918/tmp/logs/soundcraft-setup-${SETUP_JOB}.out"
-tail -n 50 "/home/wojgrz4918/tmp/logs/soundcraft-setup-${SETUP_JOB}.err"
+tail -n 50 "/home/WCSS_USER/tmp/logs/soundcraft-setup-${SETUP_JOB}.out"
+tail -n 50 "/home/WCSS_USER/tmp/logs/soundcraft-setup-${SETUP_JOB}.err"
 ```
 
 Prawidłowy rezultat kończy się komunikatem:
@@ -303,9 +303,9 @@ Setup completed.
 ## A6. WCSS — helper do zmiany URL callbacku
 
 ```bash
-mkdir -p /home/wojgrz4918/bin
+mkdir -p /home/WCSS_USER/bin
 
-cat > /home/wojgrz4918/bin/set-soundcraft-callback <<'EOF'
+cat > /home/WCSS_USER/bin/set-soundcraft-callback <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -326,7 +326,7 @@ else
     CALLBACK_URL="${BASE_URL}/internal/ml/completed"
 fi
 
-CONFIG=/home/wojgrz4918/SoundCraft/llm_agent/config.local.yaml
+CONFIG=/home/WCSS_USER/SoundCraft/llm_agent/config.local.yaml
 TEMP="${CONFIG}.tmp.$$"
 test -f "$CONFIG"
 
@@ -357,7 +357,7 @@ echo "$CALLBACK_URL"
 echo "Po zmianie URL uruchom ponownie worker."
 EOF
 
-chmod 700 /home/wojgrz4918/bin/set-soundcraft-callback
+chmod 700 /home/WCSS_USER/bin/set-soundcraft-callback
 ```
 
 # B. Szybkie uruchomienie — za każdym razem
@@ -412,7 +412,7 @@ Oczekiwane:
 ## B3. WCSS — ustaw URL i uruchom worker
 
 ```bash
-/home/wojgrz4918/bin/set-soundcraft-callback \
+/home/WCSS_USER/bin/set-soundcraft-callback \
   https://TU_WKLEJ_ADRES.trycloudflare.com
 ```
 
@@ -427,7 +427,7 @@ Uruchom nowy worker, jawnie podając partycję. Pomija to `sinfo`, które na wę
 logowania może zakończyć się błędem `pthread_create`:
 
 ```bash
-cd /home/wojgrz4918/SoundCraft
+cd /home/WCSS_USER/SoundCraft
 
 WCSS_WORKER_PARTITION=lem-cpu-short \
   ./scripts/submit_wcss_worker.sh
@@ -450,19 +450,19 @@ Worker musi mieć stan `RUNNING`. Same komunikaty `Loading Python/...` w pliku
 Wstaw aktualny URL i ten sam token co w konfiguracji:
 
 ```bash
-cat > /home/wojgrz4918/tmp/callback-check.sbatch <<'EOF'
+cat > /home/WCSS_USER/tmp/callback-check.sbatch <<'EOF'
 #!/bin/bash -l
 #SBATCH --job-name=soundcraft-callback
-#SBATCH --account=hpc-danbor2008-1756464546
-#SBATCH --qos=hpc-danbor2008-1756464546
+#SBATCH --account=WCSS_ACCOUNT
+#SBATCH --qos=WCSS_ACCOUNT
 #SBATCH --partition=lem-cpu-short
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=256M
 #SBATCH --time=00:05:00
-#SBATCH --output=/home/wojgrz4918/tmp/logs/callback-check-%j.out
-#SBATCH --error=/home/wojgrz4918/tmp/logs/callback-check-%j.err
+#SBATCH --output=/home/WCSS_USER/tmp/logs/callback-check-%j.out
+#SBATCH --error=/home/WCSS_USER/tmp/logs/callback-check-%j.err
 
 set -euo pipefail
 
@@ -486,8 +486,8 @@ echo
 echo "CALLBACK CHECK PASSED"
 EOF
 
-chmod 700 /home/wojgrz4918/tmp/callback-check.sbatch
-CALLBACK_JOB=$(sbatch --parsable /home/wojgrz4918/tmp/callback-check.sbatch)
+chmod 700 /home/WCSS_USER/tmp/callback-check.sbatch
+CALLBACK_JOB=$(sbatch --parsable /home/WCSS_USER/tmp/callback-check.sbatch)
 echo "Callback Job ID: $CALLBACK_JOB"
 ```
 
@@ -497,8 +497,8 @@ Po zakończeniu:
 sacct -j "$CALLBACK_JOB" \
   --format=JobID,JobName,State,ExitCode,Elapsed,MaxRSS
 
-cat "/home/wojgrz4918/tmp/logs/callback-check-${CALLBACK_JOB}.out"
-cat "/home/wojgrz4918/tmp/logs/callback-check-${CALLBACK_JOB}.err"
+cat "/home/WCSS_USER/tmp/logs/callback-check-${CALLBACK_JOB}.out"
+cat "/home/WCSS_USER/tmp/logs/callback-check-${CALLBACK_JOB}.err"
 ```
 
 Prawidłowy wynik zawiera `CALLBACK CHECK PASSED` oraz status `accepted`.
@@ -548,8 +548,8 @@ Log workera:
 
 ```bash
 tail -f \
-  "/home/wojgrz4918/tmp/logs/soundcraft-worker-${WORKER_JOB}.out" \
-  "/home/wojgrz4918/tmp/logs/soundcraft-worker-${WORKER_JOB}.err"
+  "/home/WCSS_USER/tmp/logs/soundcraft-worker-${WORKER_JOB}.out" \
+  "/home/WCSS_USER/tmp/logs/soundcraft-worker-${WORKER_JOB}.err"
 ```
 
 # C. Zatrzymanie
@@ -593,7 +593,7 @@ ssh \
   -o BatchMode=yes \
   -o ConnectTimeout=10 \
   -i /Users/glitch/.ssh/id_ed25519 \
-  wojgrz4918@ui.wcss.pl \
+  WCSS_USER@ui.wcss.pl \
   'echo WCSS_SSH_OK'
 ```
 

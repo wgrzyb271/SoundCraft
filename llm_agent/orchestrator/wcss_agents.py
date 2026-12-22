@@ -85,7 +85,7 @@ class WcssSlurmAgent:
                 if not (result_dir / f"{s}.wav").is_file()]
 
     def _header(self, job_name: str, stdout: Path) -> str:
-        account = os.environ.get("WCSS_SLURM_ACCOUNT", "hpc-danbor2008-1756464546")
+        account = os.environ.get("WCSS_SLURM_ACCOUNT", "WCSS_ACCOUNT")
         qos = os.environ.get("WCSS_SLURM_QOS", account)
         partition = os.environ.get("WCSS_SLURM_PARTITION", "lem-gpu-short")
         python_module = os.environ.get("WCSS_PYTHON_MODULE", self.python_module)
@@ -115,17 +115,17 @@ class WcssBSRoformerAgent(WcssSlurmAgent):
     model = "bs_roformer"
 
     def _script_body(self, task: AgentTask, input_path: Path, output_dir: Path) -> str:
-        project = Path(os.environ.get("BS_ROFORMER_AGENT_ROOT", "/home/wojgrz4918/agent_bs_roformer"))
+        project = Path(os.environ.get("BS_ROFORMER_AGENT_ROOT", "/home/WCSS_USER/agent_bs_roformer"))
         config = os.environ.get(
             "BS_ROFORMER_CONFIG",
-            "/home/wojgrz4918/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml",
+            "/home/WCSS_USER/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml",
         )
         checkpoint = os.environ.get(
             "BS_ROFORMER_CHECKPOINT",
-            "/home/wojgrz4918/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt",
+            "/home/WCSS_USER/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt",
         )
         model_repo = os.environ.get(
-            "BS_ROFORMER_REPO", "/home/wojgrz4918/bs_roformer/Music-Source-Separation-Training"
+            "BS_ROFORMER_REPO", "/home/WCSS_USER/bs_roformer/Music-Source-Separation-Training"
         )
         python = os.environ.get("BS_ROFORMER_PYTHON", "python")
         command = " ".join(shlex.quote(v) for v in (
@@ -148,9 +148,9 @@ class WcssDemucsAgent(WcssSlurmAgent):
     python_module = "Python/3.11.5-GCCcore-13.2.0"
 
     def _script_body(self, task: AgentTask, input_path: Path, output_dir: Path) -> str:
-        python = os.environ.get("DEMUCS_PYTHON", "/home/wojgrz4918/finger/projekt/venv/bin/python")
-        agent_script = os.environ.get("DEMUCS_AGENT_SCRIPT", "/home/wojgrz4918/demucs/agent.py")
-        orchestrator_root = os.environ.get("ORCHESTRATOR_ROOT", "/home/wojgrz4918/llm_agent")
+        python = os.environ.get("DEMUCS_PYTHON", "/home/WCSS_USER/finger/projekt/venv/bin/python")
+        agent_script = os.environ.get("DEMUCS_AGENT_SCRIPT", "/home/WCSS_USER/demucs/agent.py")
+        orchestrator_root = os.environ.get("ORCHESTRATOR_ROOT", "/home/WCSS_USER/llm_agent")
         command = " ".join(shlex.quote(v) for v in (
             python, agent_script, "--input", str(input_path), "--output", str(output_dir),
         ))
@@ -169,8 +169,8 @@ class WcssSAMAudioAgent(WcssSlurmAgent):
     memory = "64G"
 
     def _script_body(self, task: AgentTask, input_path: Path, output_dir: Path) -> str:
-        python = os.environ.get("SAM_AUDIO_PYTHON", "/home/wojgrz4918/venvs/sam-audio/bin/python")
-        agent_root = Path(os.environ.get("SAM_AUDIO_AGENT_ROOT", "/home/wojgrz4918/agent_sam_audio"))
+        python = os.environ.get("SAM_AUDIO_PYTHON", "/home/WCSS_USER/venvs/sam-audio/bin/python")
+        agent_root = Path(os.environ.get("SAM_AUDIO_AGENT_ROOT", "/home/WCSS_USER/agent_sam_audio"))
         model_id = os.environ.get("SAM_AUDIO_MODEL", "facebook/sam-audio-base")
         prompt_file = output_dir.parent / "prompt.txt"
         prompt_file.write_text(task.prompt_text, encoding="utf-8")

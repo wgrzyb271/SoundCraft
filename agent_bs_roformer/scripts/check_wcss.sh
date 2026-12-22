@@ -1,8 +1,8 @@
 #!/bin/bash -l
 
 #SBATCH --job-name=check_wcss
-#SBATCH --account=hpc-danbor2008-1756464546
-#SBATCH --qos=hpc-danbor2008-1756464546
+#SBATCH --account=WCSS_ACCOUNT
+#SBATCH --qos=WCSS_ACCOUNT
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --gres=gpu:hopper:1
@@ -52,7 +52,7 @@ python -m pip install --no-cache-dir \
 echo
 echo "=== BS-ROFORMER IMPORT TEST ==="
 
-PYTHONPATH="/home/wojgrz4918/bs_roformer/Music-Source-Separation-Training:${PYTHONPATH:-}" \
+PYTHONPATH="/home/WCSS_USER/bs_roformer/Music-Source-Separation-Training:${PYTHONPATH:-}" \
 python - <<'PY'
 
 from models.bs_roformer.bs_roformer import BSRoformer
@@ -65,7 +65,7 @@ PY
 echo
 echo "=== BS-ROFORMER MODEL INIT TEST ==="
 
-PYTHONPATH="/home/wojgrz4918/bs_roformer/Music-Source-Separation-Training:${PYTHONPATH:-}" \
+PYTHONPATH="/home/WCSS_USER/bs_roformer/Music-Source-Separation-Training:${PYTHONPATH:-}" \
 python - <<'PY'
 
 from pathlib import Path
@@ -79,10 +79,10 @@ import yaml
 from models.bs_roformer.bs_roformer import BSRoformer
 
 REPO_PATH = Path(
-    "/home/wojgrz4918/bs_roformer/Music-Source-Separation-Training"
+    "/home/WCSS_USER/bs_roformer/Music-Source-Separation-Training"
 )
 
-CONFIG_PATH = Path("/home/wojgrz4918/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml")
+CONFIG_PATH = Path("/home/WCSS_USER/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml")
 
 print("Config:", CONFIG_PATH)
 print("Config exists:", CONFIG_PATH.exists())
@@ -121,7 +121,7 @@ PY
 echo
 echo "=== BS-ROFORMER CHECKPOINT LOAD TEST ==="
 
-PYTHONPATH="/home/wojgrz4918/bs_roformer/Music-Source-Separation-Training:${PYTHONPATH:-}" \
+PYTHONPATH="/home/WCSS_USER/bs_roformer/Music-Source-Separation-Training:${PYTHONPATH:-}" \
 python -u - <<'PY'
 
 from pathlib import Path
@@ -137,16 +137,16 @@ from models.bs_roformer.bs_roformer import BSRoformer
 
 
 REPO_PATH = Path(
-    "/home/wojgrz4918/bs_roformer/Music-Source-Separation-Training"
+    "/home/WCSS_USER/bs_roformer/Music-Source-Separation-Training"
 )
 
 CONFIG_PATH = Path(
-    "/home/wojgrz4918/bs_roformer/model_files/"
+    "/home/WCSS_USER/bs_roformer/model_files/"
     "config_bs_roformer_384_8_2_485100.yaml"
 )
 
 CHECKPOINT_PATH = Path(
-    "/home/wojgrz4918/bs_roformer/model_files/"
+    "/home/WCSS_USER/bs_roformer/model_files/"
     "model_bs_roformer_ep_17_sdr_9.6568.ckpt"
 )
 
@@ -296,7 +296,7 @@ print(
 # ============================================================
 
 AUDIO_PATH = (
-    "/home/wojgrz4918/backend_files/"
+    "/home/WCSS_USER/backend_files/"
     "2f1c9f47-fba1-4ad7-a314-10a3751aed8f/"
     "input/audio_folder/audio.wav"
 )

@@ -27,9 +27,9 @@ Build the agent using `build_agent()`:
 ```python
 from agent.main  import build_agent
 
-CONFIG_PATH = Path("/home/wojgrz4918/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml")
-CHECKPOINT_PATH = Path("/home/wojgrz4918/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt")
-REPO_PATH = Path("/home/wojgrz4918/bs_roformer/Music-Source-Separation-Training")
+CONFIG_PATH = Path("/home/WCSS_USER/bs_roformer/model_files/config_bs_roformer_384_8_2_485100.yaml")
+CHECKPOINT_PATH = Path("/home/WCSS_USER/bs_roformer/model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt")
+REPO_PATH = Path("/home/WCSS_USER/bs_roformer/Music-Source-Separation-Training")
 
 agent = build_agent(
     config_path=CONFIG_PATH,

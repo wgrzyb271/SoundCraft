@@ -1,8 +1,8 @@
 #!/bin/bash -l
 
 #SBATCH --job-name=bs_roformer
-#SBATCH --account=hpc-danbor2008-1756464546
-#SBATCH --qos=hpc-danbor2008-1756464546
+#SBATCH --account=WCSS_ACCOUNT
+#SBATCH --qos=WCSS_ACCOUNT
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --gres=gpu:hopper:1
@@ -17,8 +17,8 @@ source /etc/profile
 set -euo pipefail
 
 module load Python/3.10.4-GCCcore-11.3.0
-PROJECT_ROOT="/home/wojgrz4918/agent_bs_roformer"
-ORCHESTRATOR_ROOT="/home/wojgrz4918/llm_agent"
+PROJECT_ROOT="/home/WCSS_USER/agent_bs_roformer"
+ORCHESTRATOR_ROOT="/home/WCSS_USER/llm_agent"
 cd "$PROJECT_ROOT"
 export PYTHONPATH="$PROJECT_ROOT:$ORCHESTRATOR_ROOT:${PYTHONPATH:-}"
 
@@ -41,7 +41,7 @@ source "$VENV_DIR/bin/activate"
 python -m pip install --upgrade pip
 
 python -m pip install --no-cache-dir \
-    -r /home/wojgrz4918/agent_bs_roformer/requirements-agent.txt
+    -r /home/WCSS_USER/agent_bs_roformer/requirements-agent.txt
 
 echo "=== Python ==="
 python --version

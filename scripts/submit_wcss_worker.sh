@@ -6,10 +6,10 @@ set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SBATCH_SCRIPT="$PROJECT_ROOT/scripts/wcss_worker.sbatch"
-ACCOUNT="${WCSS_SLURM_ACCOUNT:-hpc-danbor2008-1756464546}"
+ACCOUNT="${WCSS_SLURM_ACCOUNT:-WCSS_ACCOUNT}"
 QOS="${WCSS_SLURM_QOS:-$ACCOUNT}"
 
-mkdir -p /home/wojgrz4918/tmp/logs
+mkdir -p /home/WCSS_USER/tmp/logs
 
 if [[ -n "${WCSS_WORKER_PARTITION:-}" ]]; then
     PARTITION="$WCSS_WORKER_PARTITION"
@@ -43,5 +43,5 @@ echo "SoundCraft worker submitted."
 echo "Job ID: $JOB_ID"
 echo "Partition: $PARTITION"
 echo "Status: squeue -j $JOB_ID"
-echo "Output: /home/wojgrz4918/tmp/logs/soundcraft-worker-$JOB_ID.out"
-echo "Errors: /home/wojgrz4918/tmp/logs/soundcraft-worker-$JOB_ID.err"
+echo "Output: /home/WCSS_USER/tmp/logs/soundcraft-worker-$JOB_ID.out"
+echo "Errors: /home/WCSS_USER/tmp/logs/soundcraft-worker-$JOB_ID.err"

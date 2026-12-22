@@ -2,7 +2,7 @@ from pathlib import Path
 from agent.main import build_agent
 
 
-REPO_PATH = Path("/home/wojgrz4918/bs_roformer")
+REPO_PATH = Path("/home/WCSS_USER/bs_roformer")
 CONFIG_PATH = REPO_PATH / "model_files/config_bs_roformer_384_8_2_485100.yaml"
 CHECKPOINT_PATH = REPO_PATH / "model_files/model_bs_roformer_ep_17_sdr_9.6568.ckpt"
 

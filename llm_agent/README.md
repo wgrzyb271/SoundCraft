@@ -113,7 +113,7 @@ For a scheduler/cron invocation use `--once`. To process one request directly:
 
 ```bash
 python -m llm_agent.orchestrator.wcss_request \
-  /home/wojgrz4918/backend_files/REQUEST_UUID \
+  /home/WCSS_USER/backend_files/REQUEST_UUID \
   --config llm_agent/config.local.yaml
 ```
 

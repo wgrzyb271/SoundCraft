@@ -8,16 +8,16 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=2G
 #SBATCH --time=2-23:00:00
-#SBATCH --output=/home/wojgrz4918/tmp/logs/soundcraft-worker-%j.out
-#SBATCH --error=/home/wojgrz4918/tmp/logs/soundcraft-worker-%j.err
+#SBATCH --output=/home/WCSS_USER/tmp/logs/soundcraft-worker-%j.out
+#SBATCH --error=/home/WCSS_USER/tmp/logs/soundcraft-worker-%j.err
 
 source /etc/profile
 set -euo pipefail
 
 module load Python/3.11.5-GCCcore-13.2.0
 
-PROJECT_ROOT=/home/wojgrz4918/SoundCraft
-WORK_ROOT=/home/wojgrz4918/tmp
+PROJECT_ROOT=/home/WCSS_USER/SoundCraft
+WORK_ROOT=/home/WCSS_USER/tmp
 WORKER_PYTHON="$WORK_ROOT/venvs/orchestrator/bin/python"
 WORKER_CONFIG="$PROJECT_ROOT/llm_agent/config.local.yaml"
 
@@ -35,7 +35,7 @@ export PYTHONPATH="$PROJECT_ROOT:${PYTHONPATH:-}"
 
 test -x "$WORKER_PYTHON"
 test -f "$WORKER_CONFIG"
-mkdir -p /home/wojgrz4918/backend_files
+mkdir -p /home/WCSS_USER/backend_files
 
 cd "$PROJECT_ROOT"
 exec "$WORKER_PYTHON" -m llm_agent.orchestrator.wcss_worker \
